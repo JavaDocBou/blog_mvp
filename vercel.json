@@ -1,0 +1,6 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/blog-mvp/browser",
+  "devCommand": "npm run dev",
+  "framework": "angular"
+}

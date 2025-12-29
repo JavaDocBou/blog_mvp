@@ -1,13 +1,14 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
-
-import { routes } from './app.routes';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
+import {provideHttpClient, withFetch} from '@angular/common/http';
+import {provideClientHydration} from '@angular/platform-browser';
+import {routes} from './app.routes';
+import {provideRouter} from '@angular/router';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideZonelessChangeDetection(),
-    provideRouter(routes), provideClientHydration(withEventReplay())
+    provideZonelessChangeDetection(), // <- Au lieu de provideZoneChangeDetection
+    provideRouter(routes),
+    provideClientHydration(),
+    provideHttpClient(withFetch())
   ]
 };
